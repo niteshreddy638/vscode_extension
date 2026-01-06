@@ -1,0 +1,42 @@
+{
+  "name": "ai-copilot-chat",
+  "displayName": "AI Copilot Chat",
+  "description": "Simple chat copilot with trace logging",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:aiCopilot.openChat"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCopilot.openChat",
+        "title": "Open AI Chat"
+      },
+      {
+        "command": "aiCopilot.testRaceCondition",
+        "title": "Test Race Condition (Send 20 Rapid Requests)"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@browserstack/ai-sdk": "file:../../../backend/testOps/testops-sdk/testops-nodejs-wrapper/release/browserstack-ai-sdk-1.0.0a14.tar.gz"
+  }
+}

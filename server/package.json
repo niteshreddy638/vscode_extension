@@ -1,0 +1,25 @@
+{
+  "name": "ai-copilot-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Server for AI Copilot Chat with trace logging",
+  "main": "app.mjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "npm run build && AISDK_DEBUG=\"true\" node app.cjs",
+    "build": "node esbuild.config.mjs",
+    "dev": "node app.mjs"
+  },
+  "dependencies": {
+    "@browserstack/ai-sdk": "file:../../../backend/testOps/testops-sdk/testops-nodejs-wrapper/release/browserstack-ai-sdk-1.0.0a14.tar.gz",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "openai": "^4.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.0"
+  }
+}
